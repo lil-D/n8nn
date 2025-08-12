@@ -1,1 +1,1 @@
-web: npx n8n
+web: n8n

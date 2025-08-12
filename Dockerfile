@@ -1,17 +1,15 @@
 FROM node:18-bullseye
 
 # Install ffmpeg
-RUN apt-get update && apt-get install -y ffmpeg
+RUN apt-get update && apt-get install -y ffmpeg && apt-get clean
 
-# Clone n8n source code
-RUN git clone https://github.com/n8n-io/n8n.git /app
+# Buat folder kerja
 WORKDIR /app
 
-# Install dependencies
-RUN npm install
+# Install n8n langsung dari npm
+RUN npm install -g n8n
 
-# Expose default n8n port
 EXPOSE 5678
 
-# Start n8n
-CMD ["npx", "n8n"]
+# Jalankan n8n
+CMD ["n8n"]
